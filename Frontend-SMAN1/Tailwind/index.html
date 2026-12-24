@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PPDB Online – SMA NEGERI 1 Depok</title>
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind via CDN (cukup untuk prototype). Untuk versi CLI lihat README di bawah. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
+        colors: { brand: { 50:'#eef4ff', 100:'#dbe8ff', 200:'#bcd3ff', 600:'#0b5cbf', 700:'#0a4ba0', 800:'#083a7c' } }
+      } }
+    }
+  </script>
+  <style>
+    body { background: linear-gradient(#eef4ff, #f6f9ff 40%); }
+    dialog::backdrop { background: rgba(8, 58, 124, .45); }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body class="font-sans text-slate-800 min-h-screen">
+
+  <!-- HEADER -->
+  <header class="bg-white/80 backdrop-blur border-b border-brand-100 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center gap-3 lg:gap-4">
+      <a href="#" class="flex items-center gap-3 mr-2">
+        <img src="images/logo.png" alt="Logo SMA NEGERI 1 Depok" class="w-12 h-12 object-contain shrink-0">
+        <span class="leading-tight">
+          <span class="block text-xl font-extrabold">PPDB Online</span>
+          <span class="block text-sm text-slate-600">SMA NEGERI 1 Depok</span>
+        </span>
+      </a>
+
+      <div class="relative">
+        <button id="menuBtn" class="rounded-full border border-brand-100 bg-brand-50 px-5 py-3 text-sm font-medium hover:bg-brand-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600" aria-expanded="false">
+          ≡ Daftar Menu
+        </button>
+        <nav id="menuList" class="hidden absolute left-0 mt-2 w-56 rounded-2xl bg-white shadow-lg border border-brand-100 p-2 text-sm">
+          <a class="block rounded-xl px-4 py-2 hover:bg-brand-50" href="#panduan">Panduan Pendaftaran</a>
+          <a class="block rounded-xl px-4 py-2 hover:bg-brand-50" href="#sekolah">Profil Sekolah</a>
+          <a class="block rounded-xl px-4 py-2 hover:bg-brand-50" href="#info">Info Pendaftaran</a>
+          <a class="block rounded-xl px-4 py-2 hover:bg-brand-50" href="#kontak">Kontak Panitia</a>
+        </nav>
+      </div>
+
+      <form class="flex-1 min-w-[220px] order-last lg:order-none w-full lg:w-auto" role="search" onsubmit="event.preventDefault(); cekNomor(this)">
+        <label for="cari" class="sr-only">Cari nomor pendaftaran</label>
+        <input id="cari" type="search" placeholder="Cari nomor pendaftaran" class="w-full rounded-full border border-brand-100 bg-brand-50/60 px-5 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600">
+      </form>
+
+      <button data-open="dlgDaftar" class="rounded-full bg-brand-600 hover:bg-brand-700 text-white font-semibold px-6 py-3 text-sm shadow">Dapatkan Akun</button>
+      <button data-open="dlgLogin" class="rounded-full border border-brand-100 bg-brand-50 text-brand-600 hover:bg-brand-100 font-semibold px-6 py-3 text-sm">Login</button>
+    </div>
+
+    <div class="border-t border-brand-100/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+        <div class="relative inline-block">
+          <button id="jalurBtn" class="rounded-full border border-brand-100 bg-brand-50 px-5 py-2 text-sm font-semibold text-brand-600">
+            SMA › Jalur Pendaftaran ▾
+          </button>
+          <ul id="jalurList" class="hidden absolute left-0 mt-2 w-56 rounded-2xl bg-white shadow-lg border border-brand-100 p-2 text-sm">
+            <li><a class="block rounded-xl px-4 py-2 hover:bg-brand-50" href="#">Zonasi</a></li>
+            <li><a class="block rounded-xl px-4 py-2 hover:bg-brand-50" href="#">Prestasi</a></li>
+            <li><a class="block rounded-xl px-4 py-2 hover:bg-brand-50" href="#">Afirmasi</a></li>
+            <li><a class="block rounded-xl px-4 py-2 hover:bg-brand-50" href="#">Perpindahan tugas orang tua</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-12">
+
+    <!-- CAROUSEL -->
+    <section aria-roledescription="carousel" aria-label="Pengumuman PPDB" class="relative overflow-hidden rounded-[2rem] border border-white bg-gradient-to-br from-white to-brand-100 shadow-lg">
+      <div id="slides" class="flex transition-transform duration-500 ease-out">
+        <!-- Slide 1 -->
+        <article class="min-w-full grid md:grid-cols-[auto_1fr_minmax(0,22rem)] items-center gap-6 md:gap-10 p-8 sm:p-12 md:px-20">
+          <div class="text-center">
+            <img src="images/logo.png" alt="Logo SMA NEGERI 1 Depok" class="w-28 h-28 md:w-36 md:h-36 object-contain mx-auto drop-shadow">
+            <p class="mt-3 text-sm text-slate-600">SMA NEGERI 1</p>
+          </div>
+          <div>
+            <p class="text-brand-600 font-semibold text-lg">Sekolah Menengah Atas (SMA)</p>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05] mt-1">Penerimaan Siswa Baru</h1>
+            <p class="mt-3 text-slate-600 text-lg">Tahun Ajaran 2026/2027</p>
+          </div>
+          <img src="images/foto-ekskul.jpg" alt="Ekstrakurikuler SMA NEGERI 1 Depok" class="hidden md:block w-full h-60 rounded-3xl object-contain bg-brand-100/70">
+        </article>
+        <!-- Slide 2 -->
+        <article class="min-w-full grid md:grid-cols-[1fr_minmax(0,22rem)] items-center gap-8 p-8 sm:p-12 md:px-24">
+          <div>
+            <p class="text-brand-600 font-semibold text-lg">Jadwal pendaftaran gelombang 1</p>
+            <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight mt-1">Pendaftaran dibuka 15 September sampai 15 Januari</h2>
+            <p class="mt-3 text-slate-600 text-lg">Siapkan akta kelahiran, kartu keluarga, dan rapor terakhir.</p>
+            <button data-open="dlgDaftar" class="mt-6 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-semibold px-6 py-3">Daftar sekarang</button>
+          </div>
+          <img src="images/foto-gedung.jpg" alt="Gedung sekolah" class="hidden md:block w-full h-56 rounded-3xl object-cover">
+        </article>
+        <!-- Slide 3 -->
+        <article class="min-w-full grid md:grid-cols-[1fr_minmax(0,22rem)] items-center gap-8 p-8 sm:p-12 md:px-24">
+          <div>
+            <p class="text-brand-600 font-semibold text-lg">Daya tampung</p>
+            <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight mt-1">30 kursi untuk 1 rombongan belajar</h2>
+            <p class="mt-3 text-slate-600 text-lg">Lihat kuota setiap jalur di halaman Daya Tampung.</p>
+          </div>
+          <img src="images/foto-prestasi.jpg" alt="Penyerahan penghargaan di lapangan sekolah" class="hidden md:block w-full h-56 rounded-3xl object-cover">
+        </article>
+      </div>
+
+      <button id="prev" aria-label="Slide sebelumnya" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/80 hover:bg-white text-brand-600 text-2xl font-bold shadow">‹</button>
+      <button id="next" aria-label="Slide berikutnya" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/80 hover:bg-white text-brand-600 text-2xl font-bold shadow">›</button>
+      <div id="dots" class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2"></div>
+    </section>
+
+    <div class="grid lg:grid-cols-[18rem_1fr] gap-8">
+      <!-- SIDEBAR -->
+      <aside id="info" class="space-y-6">
+        <button data-open="dlgDaftar" class="w-full rounded-full bg-gradient-to-b from-brand-600 to-brand-800 hover:from-brand-700 text-white font-extrabold text-lg py-5 shadow-lg tracking-wide">DAFTARKAN MURID</button>
+        <div>
+          <h2 class="font-bold px-4 mb-2">Info Pendaftaran</h2>
+          <ul id="sideNav" class="space-y-1 text-[15px]">
+            <li><a href="#panduan" class="block rounded-xl px-4 py-3 bg-brand-100 text-brand-600 font-semibold">Ringkasan PPDB</a></li>
+            <li><a href="#" class="block rounded-xl px-4 py-3 hover:bg-brand-50">Aturan &amp; Prosedur</a></li>
+            <li><a href="#" class="block rounded-xl px-4 py-3 hover:bg-brand-50">Jadwal Pelaksanaan</a></li>
+            <li><a href="#sekolah" class="block rounded-xl px-4 py-3 hover:bg-brand-50">Lokasi Sekolah</a></li>
+            <li><a href="#" class="block rounded-xl px-4 py-3 hover:bg-brand-50">Hasil Seleksi</a></li>
+            <li><a href="#" class="block rounded-xl px-4 py-3 hover:bg-brand-50">Daya Tampung</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <div class="space-y-12 min-w-0">
+        <!-- PANDUAN -->
+        <section id="panduan">
+          <h2 class="text-3xl font-extrabold tracking-tight mb-5">Panduan Tahapan Pendaftaran</h2>
+          <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <article class="flex flex-col rounded-3xl bg-white p-6 shadow-md border border-brand-100/60">
+              <span class="w-10 h-10 rounded-full bg-brand-100 text-brand-600 font-bold grid place-items-center">01</span>
+              <h3 class="text-xl font-bold mt-4">Daftar Online</h3>
+              <p class="text-slate-600 mt-2 flex-1">Buat akun, isi data, dan unggah berkas.</p>
+              <a href="#" class="mt-6 text-center rounded-full bg-brand-50 hover:bg-brand-100 text-brand-600 font-semibold py-3">Pilih Jalur</a>
+            </article>
+            <article class="flex flex-col rounded-3xl bg-white p-6 shadow-md border border-brand-100/60">
+              <span class="w-10 h-10 rounded-full bg-brand-100 text-brand-600 font-bold grid place-items-center">02</span>
+              <h3 class="text-xl font-bold mt-4">Seleksi</h3>
+              <p class="text-slate-600 mt-2 flex-1">Panitia memeriksa dan menyeleksi berkas.</p>
+              <a href="#" class="mt-6 text-center rounded-full bg-brand-50 hover:bg-brand-100 text-brand-600 font-semibold py-3">Proses Seleksi</a>
+            </article>
+            <article class="flex flex-col rounded-3xl bg-white p-6 shadow-md border border-brand-100/60">
+              <span class="w-10 h-10 rounded-full bg-brand-100 text-brand-600 font-bold grid place-items-center">03</span>
+              <h3 class="text-xl font-bold mt-4">Pengumuman</h3>
+              <p class="text-slate-600 mt-2 flex-1">Hasil diumumkan pada 10 Februari.</p>
+              <a href="#" class="mt-6 text-center rounded-full bg-brand-50 hover:bg-brand-100 text-brand-600 font-semibold py-3">Hasil Seleksi</a>
+            </article>
+            <article class="flex flex-col rounded-3xl bg-white p-6 shadow-md border border-brand-100/60">
+              <span class="w-10 h-10 rounded-full bg-brand-100 text-brand-600 font-bold grid place-items-center">04</span>
+              <h3 class="text-xl font-bold mt-4">Daftar Ulang</h3>
+              <p class="text-slate-600 mt-2 flex-1">Konfirmasi bagi siswa yang diterima.</p>
+              <a href="#" class="mt-6 text-center rounded-full bg-brand-50 hover:bg-brand-100 text-brand-600 font-semibold py-3">Cara Daftar Ulang</a>
+            </article>
+          </div>
+        </section>
+
+        <!-- KENALI SEKOLAH -->
+        <section id="sekolah">
+          <h2 class="text-3xl font-extrabold tracking-tight mb-5">Kenali Sekolah Kami</h2>
+          <div class="grid md:grid-cols-[3fr_2fr] gap-4">
+            <img src="images/foto-gedung.jpg" alt="Gedung SMA NEGERI 1 Depok" class="w-full h-full min-h-64 rounded-3xl object-cover shadow-md border border-brand-100">
+            <div class="space-y-3">
+              <div class="flex gap-4 items-center rounded-2xl bg-white p-4 shadow border border-brand-100/60">
+                <img src="images/foto-gedung.jpg" alt="" class="w-14 h-14 rounded-xl object-cover shrink-0">
+                <div><h3 class="font-bold">Fasilitas</h3><p class="text-sm text-slate-600">Penjelasan singkat fasilitas sekolah.</p></div>
+              </div>
+              <div class="flex gap-4 items-center rounded-2xl bg-white p-4 shadow border border-brand-100/60">
+                <img src="images/foto-ekskul.jpg" alt="" class="w-14 h-14 rounded-xl object-cover shrink-0">
+                <div><h3 class="font-bold">Ekstrakurikuler</h3><p class="text-sm text-slate-600">Penjelasan singkat kegiatan siswa.</p></div>
+              </div>
+              <div class="flex gap-4 items-center rounded-2xl bg-white p-4 shadow border border-brand-100/60">
+                <img src="images/foto-prestasi.jpg" alt="" class="w-14 h-14 rounded-xl object-cover shrink-0">
+                <div><h3 class="font-bold">Prestasi</h3><p class="text-sm text-slate-600">Penjelasan singkat capaian sekolah.</p></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="kontak" class="mt-12 bg-slate-100 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 text-slate-600">
+      Butuh bantuan? Hubungi panitia PPDB: 0877-0646-0808 (Pak Barndhani) atau 0858-1065-2901 (Pak Nana)
+    </div>
+  </footer>
+
+  <!-- DIALOG LOGIN -->
+  <dialog id="dlgLogin" class="rounded-3xl p-0 w-[min(92vw,26rem)] shadow-2xl">
+    <form id="formLogin" class="p-8 space-y-4" novalidate>
+      <div class="flex justify-between items-start">
+        <h2 class="text-2xl font-extrabold">Login</h2>
+        <button type="button" data-close class="text-slate-500 hover:text-slate-800 text-2xl leading-none" aria-label="Tutup">×</button>
+      </div>
+      <div>
+        <label for="lgUser" class="block text-sm font-semibold mb-1">Nomor pendaftaran atau email</label>
+        <input id="lgUser" required class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-600">
+      </div>
+      <div>
+        <label for="lgPass" class="block text-sm font-semibold mb-1">Kata sandi</label>
+        <input id="lgPass" type="password" required minlength="6" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-600">
+      </div>
+      <p class="formMsg text-sm min-h-5" role="alert"></p>
+      <button class="w-full rounded-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3">Masuk</button>
+      <p class="text-sm text-center text-slate-600">Belum punya akun? <button type="button" data-switch="dlgDaftar" class="text-brand-600 font-semibold">Dapatkan akun</button></p>
+    </form>
+  </dialog>
+
+  <!-- DIALOG FORM PENDAFTARAN AKUN -->
+  <dialog id="dlgDaftar" class="rounded-3xl p-0 w-[min(94vw,32rem)] shadow-2xl">
+    <form id="formDaftar" class="p-8 space-y-4" novalidate>
+      <div class="flex justify-between items-start">
+        <h2 class="text-2xl font-extrabold">Buat akun pendaftar</h2>
+        <button type="button" data-close class="text-slate-500 hover:text-slate-800 text-2xl leading-none" aria-label="Tutup">×</button>
+      </div>
+      <div>
+        <label for="dfNama" class="block text-sm font-semibold mb-1">Nama lengkap siswa</label>
+        <input id="dfNama" required class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-600">
+      </div>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label for="dfNisn" class="block text-sm font-semibold mb-1">NISN</label>
+          <input id="dfNisn" required inputmode="numeric" pattern="\d{10}" placeholder="10 digit" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-600">
+        </div>
+        <div>
+          <label for="dfJalur" class="block text-sm font-semibold mb-1">Jalur pendaftaran</label>
+          <select id="dfJalur" required class="w-full rounded-xl border border-slate-300 px-4 py-3 bg-white focus:outline-none focus:ring-2 focus:ring-brand-600">
+            <option value="">Pilih jalur</option>
+            <option>Zonasi</option><option>Prestasi</option><option>Afirmasi</option><option>Perpindahan tugas orang tua</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label for="dfEmail" class="block text-sm font-semibold mb-1">Email</label>
+          <input id="dfEmail" type="email" required class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-600">
+        </div>
+        <div>
+          <label for="dfHp" class="block text-sm font-semibold mb-1">Nomor WhatsApp</label>
+          <input id="dfHp" type="tel" required inputmode="tel" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-600">
+        </div>
+      </div>
+      <div>
+        <label for="dfPass" class="block text-sm font-semibold mb-1">Kata sandi</label>
+        <input id="dfPass" type="password" required minlength="6" class="w-full rounded-xl border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-600">
+        <p class="text-xs text-slate-500 mt-1">Minimal 6 karakter.</p>
+      </div>
+      <p class="formMsg text-sm min-h-5" role="alert"></p>
+      <button class="w-full rounded-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3">Buat akun</button>
+      <p class="text-sm text-center text-slate-600">Sudah punya akun? <button type="button" data-switch="dlgLogin" class="text-brand-600 font-semibold">Login</button></p>
+    </form>
+  </dialog>
+
+  <script>
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+    /* ---- Carousel ---- */
+    const slides = $('#slides'), total = slides.children.length, dots = $('#dots');
+    let idx = 0, timer;
+    for (let i = 0; i < total; i++) {
+      const b = document.createElement('button');
+      b.setAttribute('aria-label', 'Ke slide ' + (i + 1));
+      b.className = 'w-3 h-3 rounded-full border-2 border-brand-600';
+      b.onclick = () => { go(i); restart(); };
+      dots.append(b);
+    }
+    function go(n) {
+      idx = (n + total) % total;
+      slides.style.transform = `translateX(-${idx * 100}%)`;
+      [...dots.children].forEach((d, i) => d.classList.toggle('bg-brand-600', i === idx));
+    }
+    function restart() { clearInterval(timer); timer = setInterval(() => go(idx + 1), 5000); }
+    $('#prev').onclick = () => { go(idx - 1); restart(); };
+    $('#next').onclick = () => { go(idx + 1); restart(); };
+    go(0); restart();
+
+    /* ---- Dropdown ---- */
+    function toggle(btn, list) {
+      btn.onclick = e => { e.stopPropagation(); list.classList.toggle('hidden'); btn.setAttribute('aria-expanded', !list.classList.contains('hidden')); };
+    }
+    toggle($('#menuBtn'), $('#menuList'));
+    toggle($('#jalurBtn'), $('#jalurList'));
+    document.addEventListener('click', () => { $('#menuList').classList.add('hidden'); $('#jalurList').classList.add('hidden'); });
+
+    /* ---- Dialog ---- */
+    $$('[data-open]').forEach(b => b.onclick = () => document.getElementById(b.dataset.open).showModal());
+    $$('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
+    $$('[data-switch]').forEach(b => b.onclick = () => { b.closest('dialog').close(); document.getElementById(b.dataset.switch).showModal(); });
+    $$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+
+    /* ---- Validasi form (prototype, belum terhubung ke backend) ---- */
+    function handleForm(form, okText) {
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const msg = $('.formMsg', form);
+        if (!form.checkValidity()) {
+          const bad = $$('input,select', form).find(el => !el.checkValidity());
+          msg.className = 'formMsg text-sm min-h-5 text-red-600';
+          msg.textContent = 'Periksa kolom "' + $('label[for=' + bad.id + ']').textContent + '": ' + (bad.validity.valueMissing ? 'wajib diisi.' : 'format belum sesuai.');
+          bad.focus();
+          return;
+        }
+        msg.className = 'formMsg text-sm min-h-5 text-green-700';
+        msg.textContent = okText;
+        form.reset();
+      });
+    }
+    handleForm($('#formLogin'), 'Login berhasil (prototype).');
+    handleForm($('#formDaftar'), 'Akun berhasil dibuat (prototype).');
+
+    /* ---- Lain-lain ---- */
+    function cekNomor(form) {
+      const v = $('#cari').value.trim();
+      alert(v ? 'Mencari nomor pendaftaran: ' + v + ' (prototype)' : 'Masukkan nomor pendaftaran dulu.');
+    }
+  </script>
+</body>
+</html>
