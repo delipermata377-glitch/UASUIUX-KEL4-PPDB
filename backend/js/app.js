@@ -132,6 +132,7 @@ function initPendaftar() {
   window.editPendaftar = (id) => {
     const item = getStore("pendaftar").find((x) => x.id === id);
     if (!item) return;
+    hapusSemuaError(document.getElementById("formPendaftar"));
     document.getElementById("pendaftarId").value = item.id;
     document.getElementById("namaPendaftar").value = item.nama;
     document.getElementById("nisnPendaftar").value = item.nisn;
@@ -209,6 +210,7 @@ function initJalur() {
   window.editJalur = (id) => {
     const item = getStore("jalur").find((x) => x.id === id);
     if (!item) return;
+    hapusSemuaError(document.getElementById("formJalur"));
     document.getElementById("jalurId").value = item.id;
     document.getElementById("namaJalur").value = item.nama;
     document.getElementById("kuotaJalur").value = item.kuota;
@@ -282,6 +284,7 @@ function initPengumuman() {
   window.editPengumuman = (id) => {
     const item = getStore("pengumuman").find((x) => x.id === id);
     if (!item) return;
+    hapusSemuaError(document.getElementById("formPengumuman"));
     document.getElementById("pengumumanId").value = item.id;
     document.getElementById("judulPengumuman").value = item.judul;
     document.getElementById("tanggalPengumuman").value = item.tanggal;

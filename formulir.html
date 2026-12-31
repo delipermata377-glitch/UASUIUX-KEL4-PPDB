@@ -218,9 +218,14 @@
         <strong>Pendaftaran berhasil dikirim!</strong> Nomor pendaftaran kamu: <strong>${noDaftar}</strong> (${nama} - Jalur ${jalur}).
         Data sudah otomatis masuk ke <a href="backend/pendaftar.html" class="underline font-bold">Data Pendaftar Admin</a>.
       `;
+      notif.scrollIntoView({ behavior: "smooth", block: "center" });
       this.reset();
+      ["labelKK", "labelIjazah", "labelFoto"].forEach((id) => {
+        document.getElementById(id).textContent = "Pilih file lagi";
+      });
     });
   </script>
+  <script src="js/wajib.js"></script>
   <script src="js/akun.js"></script>
 </body>
 </html>

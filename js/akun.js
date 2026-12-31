@@ -83,7 +83,6 @@ function initBuatAkun() {
     const sandi = document.getElementById("akunSandi").value;
     const ulangi = document.getElementById("akunUlangi").value;
 
-    if (!nama) return tampilPesan("Nama lengkap belum diisi.", "gagal");
     if (!/^\d{10}$/.test(nisn)) return tampilPesan("NISN harus 10 angka.", "gagal");
     if (sandi.length < 8) return tampilPesan("Kata sandi minimal 8 karakter.", "gagal");
     if (sandi !== ulangi) return tampilPesan("Kata sandi yang kedua belum sama.", "gagal");
