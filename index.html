@@ -9,15 +9,14 @@
 <body class="bg-slate-100 text-slate-800 antialiased">
 
   <!-- Top Navbar -->
-  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b">
-  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-    <div class="flex items-center gap-3">
-      <img src="img/Logo.png" alt="Logo sekolah" class="w-10 h-10 rounded-full object-cover">
-      <div>
-        <p class="font-extrabold leading-tight">PPDB Online</p>
-        <p class="text-xs text-slate-500">SMAN 1 ...</p>
-      </div>
-    </div>
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200 px-4 lg:px-8 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img src="img/Logo.png" alt="Logo sekolah" class="w-10 h-10 rounded-full object-cover">
+        <div>
+          <div class="font-bold text-slate-900 leading-tight">PPDB Online</div>
+          <div class="text-xs text-slate-500">SMA Negeri 1 Depok</div>
+        </div>
         <a href="#tahapan" class="hidden sm:inline-flex items-center gap-2 ml-4 px-4 py-1.5 rounded-full bg-slate-50 border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-100">
           <span>&#9776;</span> Daftar Menu
         </a>
@@ -27,12 +26,12 @@
         <input type="text" id="cariNoDaftar" placeholder="Cari nomor pendaftaran" class="w-full px-4 py-2 rounded-full bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:border-blue-500" />
       </div>
 
-      <div class="flex items-center gap-2 order-2 md:order-3">
-        <a href="./formulir.html" class="px-4 py-2 rounded-full bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold transition">
+      <div id="tombolAkun" class="flex items-center gap-2 order-2 md:order-3">
+        <a href="buat-akun.html" class="px-4 py-2 rounded-full bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold transition">
           Dapatkan Akun
         </a>
         <a href="login.html" class="px-4 py-2 rounded-full bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-semibold">
-        Login
+          Login
         </a>
       </div>
     </div>
@@ -250,5 +249,6 @@
       }
     });
   </script>
+  <script src="js/akun.js"></script>
 </body>
 </html>

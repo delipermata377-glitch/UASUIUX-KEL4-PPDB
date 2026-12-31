@@ -44,18 +44,12 @@ function fokusForm(formId, hiddenId, inputFocusId) {
 }
 
 // =========================================================
-// HALAMAN 03: LOGIN
+// HALAMAN 03: LOGIN pindah ke js/akun.js
+// Tombol Keluar di sidebar: hapus sesi dulu, baru balik ke login
 // =========================================================
-function initLogin() {
-  const form = document.getElementById("formLogin");
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    const user = document.getElementById("loginUser").value.trim().toLowerCase();
-    if (user.includes("admin")) {
-      window.location.href = "dashboard.html";
-    } else {
-      alert("Login siswa berhasil! Untuk masuk halaman Admin, klik tombol 'Masuk sebagai admin (demo)' di bawah.");
-    }
+function initKeluar() {
+  document.querySelector('.nav-sidebar a[href="../login.html"]').addEventListener("click", () => {
+    localStorage.removeItem("ppdb_v2_sesi");
   });
 }
 
@@ -332,7 +326,7 @@ function initPengumuman() {
 
 document.addEventListener("DOMContentLoaded", () => {
   const page = document.body.dataset.page;
-  if (page === "login") initLogin();
+  initKeluar();
   if (page === "dashboard") initDashboard();
   if (page === "pendaftar") initPendaftar();
   if (page === "jalur") initJalur();

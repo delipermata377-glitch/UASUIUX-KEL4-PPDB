@@ -6,36 +6,36 @@
   <title>PPDB Online - Masuk Akun</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css" />
-  <link rel="stylesheet" href="../ppdb-backend/css/custom.css" />
+  <link rel="stylesheet" href="css/custom.css" />
 </head>
 <body class="login-page-bg" data-page="login">
 
   <!-- Top Navbar Persis Desain -->
   <header class="login-topbar d-flex justify-content-between align-items-center flex-wrap">
     <div class="d-flex align-items-center">
-      <span class="avatar-circle mr-3"></span>
+      <a href="index.html"><img src="img/Logo.png" alt="Ke Beranda" width="40" height="40" class="logo-topbar mr-3"></a>
       <div>
         <div class="font-weight-bold text-dark" style="line-height: 1.1;">PPDB Online</div>
         <small class="text-muted">SMA Negeri 1 Depok</small>
       </div>
-      <span class="btn btn-light btn-sm rounded-pill ml-4 px-3 border text-muted">
+      <a href="index.html" class="btn btn-light btn-sm rounded-pill ml-4 px-3 border text-muted d-none d-sm-inline-block">
         <i class="fas fa-bars mr-1"></i> Daftar Menu
-      </span>
+      </a>
     </div>
 
     <div class="d-none d-md-block" style="width: 320px;">
       <input type="text" class="form-control form-control-sm input-search-figma" placeholder="Cari nomor pendaftaran" />
     </div>
 
-    <div>
-      <a href="./formulir.html" class="btn btn-figma-primary btn-sm mr-2">Dapatkan Akun</a>
-      <a href="./login.html" class="btn btn-figma-light btn-sm">Login</a>
+    <div id="tombolAkun">
+      <a href="buat-akun.html" class="btn btn-figma-primary btn-sm mr-2">Dapatkan Akun</a>
+      <a href="login.html" class="btn btn-figma-light btn-sm">Login</a>
     </div>
   </header>
 
   <!-- Breadcrumb -->
   <div class="container py-2">
-    <small class="text-primary font-weight-bold">SMA &rsaquo; Masuk Akun</small>
+    <small class="text-primary font-weight-bold"><a href="index.html">SMA</a> &rsaquo; Masuk Akun</small>
   </div>
 
   <!-- Main Content -->
@@ -47,7 +47,7 @@
           <h2 class="font-weight-bold text-dark">Halo, calon siswa baru!</h2>
           <p class="text-muted">Masuk untuk melanjutkan pendaftaranmu.</p>
           <div class="school-photo-placeholder">
-            <img src="img/foto gedung.jpeg"alt="Foto Sekolah"style="widht:100%;height:260px;object-fit:cover;display:block;border-radius:12px;">
+            <img src="img/foto gedung.jpeg" alt="Foto Sekolah" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:20px;">
           </div>
         </div>
       </div>
@@ -58,13 +58,15 @@
           <h3 class="font-weight-bold text-dark mb-1">Masuk Akun</h3>
           <p class="text-muted small mb-4">Gunakan email atau NISN.</p>
 
+          <p id="pesanAkun" class="pesan-akun" role="status"></p>
+
           <form id="formLogin">
             <div class="form-group">
-              <label class="small font-weight-bold">Email / NISN</label>
+              <label for="loginUser" class="small font-weight-bold">Email / NISN</label>
               <input type="text" id="loginUser" class="form-control form-control-figma" placeholder="Masukkan email atau NISN" required />
             </div>
             <div class="form-group mb-4">
-              <label class="small font-weight-bold">Kata sandi</label>
+              <label for="loginPass" class="small font-weight-bold">Kata sandi</label>
               <input type="password" id="loginPass" class="form-control form-control-figma" placeholder="••••••••" required />
             </div>
 
@@ -72,14 +74,14 @@
           </form>
 
           <div class="mb-3">
-            <a href="#" onclick="alert('Silakan menuju halaman Formulir Pendaftaran (Frontend).'); return false;" class="small text-primary font-weight-bold">
+            <a href="buat-akun.html" class="small text-primary font-weight-bold">
               Belum punya akun? Daftar di sini
             </a>
           </div>
 
-          <a href="backend/dashboard.html" class="btn ...">
+          <button type="button" id="btnAdminDemo" class="btn btn-figma-light btn-block py-2">
             Masuk sebagai admin (demo)
-        </a>
+          </button>
         </div>
       </div>
     </div>
@@ -92,6 +94,6 @@
     </div>
   </footer>
 
-  <script src="../ppdb-backend/backend/js/app.js"></script>
+  <script src="js/akun.js"></script>
 </body>
 </html>

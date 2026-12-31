@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PPDB Online - Buat Akun</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css" />
+  <link rel="stylesheet" href="css/custom.css" />
+</head>
+<body class="login-page-bg" data-page="buat-akun">
+
+  <!-- Top Navbar, sama kayak di login.html -->
+  <header class="login-topbar d-flex justify-content-between align-items-center flex-wrap">
+    <div class="d-flex align-items-center">
+      <a href="index.html"><img src="img/Logo.png" alt="Ke Beranda" width="40" height="40" class="logo-topbar mr-3"></a>
+      <div>
+        <div class="font-weight-bold text-dark" style="line-height: 1.1;">PPDB Online</div>
+        <small class="text-muted">SMA Negeri 1 Depok</small>
+      </div>
+      <a href="index.html" class="btn btn-light btn-sm rounded-pill ml-4 px-3 border text-muted d-none d-sm-inline-block">
+        <i class="fas fa-bars mr-1"></i> Daftar Menu
+      </a>
+    </div>
+
+    <div class="d-none d-md-block" style="width: 320px;">
+      <input type="text" class="form-control form-control-sm input-search-figma" placeholder="Cari nomor pendaftaran" />
+    </div>
+
+    <div id="tombolAkun">
+      <a href="buat-akun.html" class="btn btn-figma-primary btn-sm mr-2">Dapatkan Akun</a>
+      <a href="login.html" class="btn btn-figma-light btn-sm">Login</a>
+    </div>
+  </header>
+
+  <!-- Breadcrumb -->
+  <div class="container py-2">
+    <small class="text-primary font-weight-bold"><a href="index.html">SMA</a> &rsaquo; Buat Akun</small>
+  </div>
+
+  <!-- Main Content -->
+  <main class="container my-auto py-4">
+    <div class="card-figma kartu-akun p-4 mx-auto">
+      <h1 class="h3 font-weight-bold text-dark mb-1">Buat Akun</h1>
+      <p class="text-muted small mb-4">Isi data di bawah. Nanti kamu masuk pakai email atau NISN ini.</p>
+
+      <p id="pesanAkun" class="pesan-akun" role="status"></p>
+
+      <form id="formBuatAkun">
+        <div class="form-group">
+          <label for="akunNama" class="small font-weight-bold">Nama lengkap</label>
+          <input type="text" id="akunNama" class="form-control form-control-figma" placeholder="Nama lengkap calon siswa" autocomplete="name" required />
+        </div>
+        <div class="form-group">
+          <label for="akunNisn" class="small font-weight-bold">NISN</label>
+          <input type="text" id="akunNisn" class="form-control form-control-figma" placeholder="10 angka, contoh: 0081234567" inputmode="numeric" maxlength="10" required />
+        </div>
+        <div class="form-group">
+          <label for="akunEmail" class="small font-weight-bold">Email</label>
+          <input type="email" id="akunEmail" class="form-control form-control-figma" placeholder="nama@email.com" autocomplete="email" required />
+        </div>
+        <div class="form-group">
+          <label for="akunSandi" class="small font-weight-bold">Kata sandi</label>
+          <input type="password" id="akunSandi" class="form-control form-control-figma" placeholder="Minimal 8 karakter" autocomplete="new-password" required />
+        </div>
+        <div class="form-group mb-4">
+          <label for="akunUlangi" class="small font-weight-bold">Ulangi kata sandi</label>
+          <input type="password" id="akunUlangi" class="form-control form-control-figma" placeholder="Ketik sekali lagi" autocomplete="new-password" required />
+        </div>
+
+        <button type="submit" class="btn btn-figma-primary btn-block py-2 mb-3">Buat Akun</button>
+      </form>
+
+      <a href="login.html" class="btn btn-figma-light btn-block py-2">Sudah punya akun? Masuk</a>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-light border-top py-3 px-4 mt-auto">
+    <div class="container">
+      <small class="text-muted">Butuh bantuan? Hubungi panitia PPDB: 0812-3456-7890</small>
+    </div>
+  </footer>
+
+  <script src="js/akun.js"></script>
+</body>
+</html>
